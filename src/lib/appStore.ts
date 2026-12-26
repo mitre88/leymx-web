@@ -10,7 +10,7 @@ export const appId = "6786532390";
  * (Analytics → Campaigns) and cannot be invented: while it is empty the link carries no campaign.
  * After a change, run `python3 scripts/qr.py`.
  */
-export const providerToken = "";
+export const providerToken = "127989938"; // the account's provider number in App Store Connect (campaign links)
 export const campaign = "leymxweb";
 
 const storefront: Record<Locale, string> = { en: "us", es: "mx", fr: "fr" };
