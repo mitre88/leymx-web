@@ -118,7 +118,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 const head = heading(raw);
                 return (
                   <li key={raw}>
-                    {head.kind && <span className="mr-1.5 font-semibold text-foreground">{head.kind.charAt(0) + head.kind.slice(1).toLowerCase()}.</span>}
+                    {head.kind && <span className="mr-1.5 font-semibold text-foreground">{head.kind}.</span>}
                     {head.name}
                   </li>
                 );

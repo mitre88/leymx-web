@@ -95,7 +95,7 @@ export default async function LawPage({ params }: { params: Params }) {
             {parts.map((part) => (
               <li key={part.id}>
                 <a href={`#${part.id}`} className="chip inline-block">
-                  {part.kind ? `${part.kind.charAt(0)}${part.kind.slice(1).toLowerCase()}` : part.name}
+                  {part.kind || part.name}
                 </a>
               </li>
             ))}

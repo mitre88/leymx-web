@@ -55,13 +55,32 @@ export const dofDate = (iso: string) => iso.split("-").reverse().join("-");
  * The official files mix "Título Primero" with "TITULO CUARTO"; names set in capitals are lowered so the
  * page reads evenly. Nothing else is rewritten.
  */
+/** Words that the official files print in capitals without their accent. */
+const ACCENTED: Record<string, string> = {
+  titulo: "título", capitulo: "capítulo", seccion: "sección", subseccion: "subsección", unico: "único", unica: "única",
+  septimo: "séptimo", septima: "séptima", decimo: "décimo", decima: "décima", undecimo: "undécimo", duodecimo: "duodécimo",
+  decimoseptimo: "decimoséptimo", vigesimo: "vigésimo", dieciseis: "dieciséis", bis: "Bis", ter: "Ter",
+};
+const ROMAN = /^[IVXLCDM]+$/;
+
+/** "CAPITULO V" → "Capítulo V", "TITULO DECIMO BIS" → "Título décimo Bis". Numerals keep their capitals. */
+export function kindLabel(kind: string): string {
+  const words = kind.split(" ").map((word, index) => {
+    if (index > 0 && ROMAN.test(word)) return word;
+    const low = word.toLowerCase();
+    return ACCENTED[low] ?? low;
+  });
+  const text = words.join(" ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 export function heading(raw: string): { kind: string; name: string } {
   const [first, ...rest] = raw.split(" · ");
   const name = rest.join(" · ");
   const keyword = /^(libro|t[ií]tulo|cap[ií]tulo|secci[oó]n|subsecci[oó]n)\b/i.test(first);
   const lower = (s: string) => (s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s);
   if (!keyword) return { kind: "", name: lower(raw) };
-  return { kind: first, name: lower(name).replace(/\.$/, "") };
+  return { kind: kindLabel(first), name: lower(name).replace(/\.$/, "") };
 }
 
 /** The first words of an article, for descriptions and lists. */
