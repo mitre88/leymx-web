@@ -34,6 +34,8 @@ export async function generateMetadata({
     title: t("title"),
     description: t("description"),
     applicationName: "LeyMX",
+    // Ownership tag for Google Search Console.
+    verification: { google: "V7t_R-64QthAWpPYdeNI6vcVQY9Ib1XsHvsr_Lee3r0" },
     authors: [{ name: "Alejandro Hernández Mitre" }],
     alternates: {
       canonical: locale === routing.defaultLocale ? "/" : `/${locale}`,
