@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "check": "tsc --noEmit && node scripts/check.mjs",
-    "laws": "python3 scripts/ingest.py && python3 scripts/qr.py"
+    "laws": "python3 scripts/ingest.py && python3 scripts/qr.py",
+    "check:build": "next build && node scripts/check-build.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

@@ -12,12 +12,12 @@ import { articlePath, articlesOf, dofDate, excerpt, fetched, heading, lawOf, law
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://leymx.vercel.app";
 const PREFIX = "articulo-";
 
-export const dynamicParams = false;
-// Called once for each language of the site; the law pages exist in Spanish only.
-export function generateStaticParams({ params }: { params: { locale: string } }) {
-  if (params.locale !== "es") return [];
+// The law pages exist in Spanish only. Every call returns the whole list with its language: the build asks once
+// per language of the site and drops the pages when one of those answers is empty. Other languages are sent to
+// Spanish by next.config.ts, and the page itself refuses them.
+export function generateStaticParams() {
   return laws.flatMap((law) =>
-    articlesOf(law.slug).map((article) => ({ ley: law.slug, articulo: PREFIX + article.slug }))
+    articlesOf(law.slug).map((article) => ({ locale: "es", ley: law.slug, articulo: PREFIX + article.slug }))
   );
 }
 
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function ArticlePage({ params }: { params: Params }) {
   const { locale, ley, articulo } = await params;
   setRequestLocale(locale);
-  const found = find(ley, articulo);
+  const found = locale === "es" ? find(ley, articulo) : null;
   if (!found) notFound();
   const { law, article, previous, next } = found;
 

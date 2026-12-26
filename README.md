@@ -18,6 +18,7 @@ that runs in the browser. Every page offers the app (official badge and QR code)
 ```bash
 npm run laws     # re-read the official Word files and rebuild src/data/laws, public/indice and the QR codes
 npm run check    # types + checks of the law data and the store link
+npm run check:build   # builds and confirms that every article became a static page
 ```
 
 - `scripts/ingest.py` reads the Word files of the Cámara de Diputados (`LeyesBiblio/doc/<CODE>.doc`, macOS

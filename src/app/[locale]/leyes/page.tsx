@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -7,7 +8,6 @@ import { LawSearch } from "@/components/laws/LawSearch";
 import { fetched, laws, longDate } from "@/lib/laws";
 
 // The law pages exist in Spanish only; /leyes and /fr/leyes are sent here by next.config.ts.
-export const dynamicParams = false;
 export function generateStaticParams() {
   return [{ locale: "es" }];
 }
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
 
 export default async function Laws({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  if (locale !== "es") notFound();
   setRequestLocale(locale);
 
   return (

@@ -7,10 +7,11 @@ import { GetApp } from "@/components/laws/GetApp";
 import { LawSearch } from "@/components/laws/LawSearch";
 import { type Article, articlePath, articlesOf, heading, lawOf, laws, longDate } from "@/lib/laws";
 
-export const dynamicParams = false;
-// Called once for each language of the site; the law pages exist in Spanish only.
-export function generateStaticParams({ params }: { params: { locale: string } }) {
-  return params.locale === "es" ? laws.map((law) => ({ ley: law.slug })) : [];
+// The law pages exist in Spanish only. Every call returns the whole list with its language: the build asks once
+// per language of the site and drops the pages when one of those answers is empty. Other languages are sent to
+// Spanish by next.config.ts, and the page itself refuses them.
+export function generateStaticParams() {
+  return laws.map((law) => ({ locale: "es", ley: law.slug }));
 }
 
 type Params = Promise<{ locale: string; ley: string }>;
@@ -58,7 +59,7 @@ export default async function LawPage({ params }: { params: Params }) {
   const { locale, ley } = await params;
   setRequestLocale(locale);
   const law = lawOf(ley);
-  if (!law) notFound();
+  if (!law || locale !== "es") notFound();
   const sections = groups(articlesOf(law.slug));
   const parts = sections.flatMap((g) => g.heads.filter((h) => h.id));
 
@@ -119,9 +120,10 @@ export default async function LawPage({ params }: { params: Params }) {
             )}
             <div className="art-grid mt-4">
               {group.items.map((article) => (
-                <Link key={article.slug} href={articlePath(law.slug, article.slug)} title={article.label}>
+                // A plain link: thousands of them as <Link> triple the page and prefetch every article in view.
+                <a key={article.slug} href={`/es${articlePath(law.slug, article.slug)}`} title={article.label}>
                   {article.label.replace("Artículo ", "")}
-                </Link>
+                </a>
               ))}
             </div>
           </div>

@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: dirname(fileURLToPath(import.meta.url)),
   },
+  // An address of an article that does not exist is answered at request time, and needs the law files.
+  outputFileTracingIncludes: {
+    "/[locale]/leyes/**": ["./src/data/laws/*.json"],
+  },
   // The law pages exist in Spanish only.
   async redirects() {
     return [
