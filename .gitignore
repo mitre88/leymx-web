@@ -42,3 +42,5 @@ next-env.d.ts
 
 # official law files downloaded by scripts/ingest.py
 scripts/_work/
+
+__pycache__/

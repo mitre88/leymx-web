@@ -18,14 +18,6 @@ export type Law = (typeof index.laws)[number];
 export const fetched: string = index.fetched;
 export const laws: Law[] = index.laws;
 
-/** Laws the app has and the site does not. */
-export const appOnly = [
-  "Código Nacional de Procedimientos Penales",
-  "Código de Comercio",
-  "Código Fiscal de la Federación",
-  "Ley de Amparo",
-];
-
 const cache = new Map<string, Article[]>();
 
 export function lawOf(slug: string): Law | undefined {

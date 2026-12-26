@@ -1,5 +1,5 @@
 // After `next build`: every article must have been written as a static page. Run with `npm run check:build`.
-// The build once dropped all of them without an error, because of how the routes were listed.
+// A build can drop all of them without an error when a route list comes back empty.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";

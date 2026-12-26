@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
@@ -89,19 +89,6 @@ export function LawSearch({
       .then((loaded) => { setData(loaded); setState("ready"); })
       .catch(() => { started.current = false; setState("failed"); });
   }
-
-  // A search that arrives in the address (?q=) runs on arrival, and the address follows what is typed.
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("q");
-    if (q) { setQuery(q); load(); }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  useEffect(() => {
-    const url = new URL(window.location.href);
-    if (query.trim()) url.searchParams.set("q", query.trim());
-    else url.searchParams.delete("q");
-    window.history.replaceState(null, "", url);
-  }, [query]);
 
   const found = useMemo(() => (data ? find(data, query) : { hits: [], total: 0 }), [data, query]);
   const typed = query.trim().length > 1 || /^\d$/.test(query.trim());

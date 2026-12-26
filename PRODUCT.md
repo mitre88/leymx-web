@@ -20,7 +20,7 @@ arriving from a search for "artículo 123 constitución" and reading for a minut
 
 1. The visitor finds and reads the article at once, and trusts it (current text, date of the last reform,
    link to the official document).
-2. Those who come back see what the app adds (offline, the assistant, four more laws) and open the App Store.
+2. Those who come back see what the app adds (offline, the assistant) and open the App Store.
 
 ## Voice and look
 

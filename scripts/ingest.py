@@ -6,8 +6,11 @@
 
 Source: Cámara de Diputados, "Leyes Federales Vigentes" (diputados.gob.mx/LeyesBiblio), Word files.
 The Word file keeps one paragraph per line, which the PDF does not, so nothing has to be re-joined.
-The text of every article is copied as published. This script only cuts it into articles, drops the
-decrees that follow the last article, and tells amendment notes apart from the text.
+The text of every article is copied as published. This script only cuts it into articles and tells
+amendment notes apart from the text. Left out on purpose: the decree before the first article, the
+transitory articles and reform decrees after the last one, and the notes about headings ("Capítulo
+adicionado DOF…"), which are listed in scripts/_work/<CODE>.left.txt. Any other line that would not reach
+a page stops the build.
 
 Needs macOS `textutil` (reads the .doc). Checks at the end stop the build when the cut looks wrong.
 """
@@ -115,6 +118,7 @@ def parse(code: str, raw: str, warn: list[str]):
     current: dict | None = None
     last = 0
     ended = False                   # the heading of the transitory articles was reached
+    left: list[tuple[str, str]] = []   # lines after the first article that are on no page, with the reason
     seen: set[str] = set()
 
     def is_article(s: str):
@@ -183,8 +187,12 @@ def parse(code: str, raw: str, warn: list[str]):
             heading_open = True
             continue
         if heading_open:
-            if not NOTE.match(s) and len(s) < 200:
+            if NOTE.match(s) or DATES.match(s):
+                left.append(("note about a heading", s))     # "Capítulo adicionado DOF…": says nothing about an article
+            elif len(s) < 600:                               # some chapter names run past 200 characters
                 stack[-1]["title"].append(s)
+            else:
+                left.append(("TEXT AFTER A HEADING", s))
             continue
         if current is not None and (NOTE.match(s) or DATES.match(s)):
             notes = current["blocks"]
@@ -211,7 +219,11 @@ def parse(code: str, raw: str, warn: list[str]):
 
     if not ended:
         sys.exit(f"CHECK FAILED {code}: the transitory articles were never reached")
-    return articles, reform
+    lost = [text for why, text in left if why.isupper()]
+    if lost:
+        sys.exit(f"CHECK FAILED {code}: text of the law would be left out: «{lost[0][:90]}» ({len(lost)} lines)")
+    (WORK / f"{code}.left.txt").write_text("\n".join(f"{why}\t{text}" for why, text in left) + "\n")
+    return articles, reform, len(left)
 
 
 def check(code: str, articles: list[dict], low: int, top: int, warn: list[str]) -> None:
@@ -247,7 +259,7 @@ def main() -> int:
     warn: list[str] = []
     index = []
     for code, slug, short, full, area, low, top in LAWS:
-        articles, reform = parse(code, fetch(code, offline), warn)
+        articles, reform, left = parse(code, fetch(code, offline), warn)
         check(code, articles, low, top, warn)
         if not reform:
             warn.append(f"{code}: date of the last amendment not found")
@@ -259,7 +271,8 @@ def main() -> int:
         (OUT / f"{slug}.json").write_text(json.dumps({"code": code, "articles": articles}, ensure_ascii=False, separators=(",", ":")) + "\n")
         index.append({"code": code, "slug": slug, "short": short, "name": full, "area": area,
                       "articles": len(articles), "reform": reform, "source": f"{BASE}/pdf/{code}.pdf"})
-        print(f"{code}: {len(articles)} articles, {chars:,} characters, last amendment {reform or '?'}")
+        print(f"{code}: {len(articles)} articles, {chars:,} characters, last amendment {reform or '?'}, "
+              f"{left} notes about headings left out (scripts/_work/{code}.left.txt)")
     (OUT / "index.json").write_text(json.dumps({"fetched": date.today().isoformat(), "laws": index}, ensure_ascii=False, indent=2) + "\n")
     for w in warn:
         print("  note:", w)

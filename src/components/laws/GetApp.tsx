@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { appOnly } from "@/lib/laws";
 import { AppStoreBadge } from "../AppStoreBadge";
 import { Teco } from "../Teco";
 
@@ -39,8 +38,10 @@ export function GetApp({ place, title, lead }: { place: string; title: string; l
               </dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="font-semibold text-white">Cuatro leyes más</dt>
-              <dd className="mt-1 leading-relaxed text-[#a9b5c3]">{appOnly.join(" · ")}.</dd>
+              <dt className="font-semibold text-white">Todo en el dispositivo</dt>
+              <dd className="mt-1 leading-relaxed text-[#a9b5c3]">
+                Sin cuenta. Lo que buscas y lo que preguntas no sale de tu iPhone.
+              </dd>
             </div>
           </dl>
           <div className="mt-7 md:hidden">

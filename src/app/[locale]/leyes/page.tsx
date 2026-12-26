@@ -74,14 +74,15 @@ export default async function Laws({ params }: { params: Promise<{ locale: strin
       <section className="mt-16">
         <GetApp
           place="leyes"
-          title="Las ocho leyes, en tu iPhone y sin señal"
+          title="Llévalas en tu iPhone, sin señal"
           lead="La app LeyMX guarda las leyes en el teléfono y suma un asistente que responde tus preguntas citando el artículo."
         />
       </section>
 
       <p className="mt-12 max-w-3xl text-sm leading-relaxed text-muted">
         Los textos se tomaron el {longDate(fetched)} de las Leyes Federales Vigentes que publica la Cámara de Diputados, y se
-        copian tal cual: aquí solo se separan por artículo. El texto oficial es el del Diario Oficial de la Federación.
+        copian tal cual: aquí solo se separan por artículo. No se incluyen los artículos transitorios ni los decretos de
+        reforma, que están en el documento oficial de cada ley. El texto oficial es el del Diario Oficial de la Federación.
         LeyMX es una herramienta de consulta y no constituye asesoría jurídica.
       </p>
     </div>

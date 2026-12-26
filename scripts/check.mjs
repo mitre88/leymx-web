@@ -43,7 +43,7 @@ for (const law of index.laws) {
   total += articles.length;
 }
 
-// Articles that the first corpus cut wrong: they must exist under their real numbers.
+// Articles whose numbers are easy to cut wrong (ordinals, Bis, letters): they must exist under their real numbers.
 const has = (slug, article) => read(`src/data/laws/${slug}.json`).articles.some((a) => a.slug === article);
 for (const [slug, article] of [
   ["codigo-civil-federal", "1"], ["codigo-civil-federal", "103-bis"], ["codigo-civil-federal", "410-a"], ["codigo-civil-federal", "2448-l"],

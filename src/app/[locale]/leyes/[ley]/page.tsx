@@ -80,6 +80,7 @@ export default async function LawPage({ params }: { params: Params }) {
           <a href={law.source} rel="noopener" className="underline decoration-[var(--accent)] underline-offset-4 hover:text-foreground">
             Documento oficial (PDF)
           </a>
+          , que además trae los artículos transitorios.
         </p>
       </header>
 
