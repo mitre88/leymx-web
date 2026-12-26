@@ -12,7 +12,8 @@
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "toggleTheme": "Basculer clair et sombre",
-    "language": "Langue"
+    "language": "Langue",
+    "laws": "Lois"
   },
   "hero": {
     "eyebrow": "Droit fédéral mexicain · hors ligne",
@@ -120,15 +121,16 @@
     "email": "Écrivez-nous",
     "source": "Textes juridiques : Cámara de Diputados",
     "rights": "Tous droits réservés.",
-    "madeBy": "Conçu par Alejandro Hernández Mitre."
+    "madeBy": "Conçu par Alejandro Hernández Mitre.",
+    "laws": "Lois"
   },
   "badge": {
-    "placeholder": "Bientôt sur l’App Store"
+    "alt": "Télécharger dans l’App Store"
   },
   "privacyPage": {
     "eyebrow": "Mentions légales",
     "title": "Politique de confidentialité",
-    "updated": "Dernière mise à jour : 29 juin 2026",
+    "updated": "Dernière mise à jour : 25 décembre 2026",
     "intro": "Nous avons conçu LeyMX pour que vous puissiez emporter le droit avec vous sans rien céder en retour. Cette politique explique, clairement, ce qu’il advient de vos informations lorsque vous utilisez l’application. En bref : rien ne quitte votre iPhone.",
     "s1Title": "Ce que nous collectons",
     "s1Body": "Rien. LeyMX ne collecte, ne stocke de notre côté ni ne transmet aucune donnée personnelle. Il n’y a pas de compte à créer, pas de connexion, pas de profil, et aucun e-mail ou numéro de téléphone requis pour utiliser l’application.",
@@ -138,6 +140,8 @@
     "s3Body": "L’assistant est propulsé par Apple Intelligence (les Foundation Models d’Apple) et s’exécute directement sur votre iPhone. Les questions que vous lui posez sont traitées sur l’appareil et ne nous sont jamais envoyées, ni à aucun tiers. Nous ne voyons jamais vos requêtes.",
     "s4Title": "Analytique et pistage",
     "s4Body": "Il n’y en a aucun. LeyMX ne contient aucun SDK d’analytique, aucune publicité, aucun traceur tiers et aucun identifiant de suivi. Nous ne mesurons pas votre usage et ne construisons aucun profil de vous.",
+    "webTitle": "Ce site web",
+    "webBody": "Ce site compte, de façon agrégée, les visites de ses pages et les clics vers l’App Store. Il le fait sans cookies et sans données permettant de vous identifier (Vercel Web Analytics). Ce que vous saisissez dans la recherche de lois est traité dans votre navigateur et n’est envoyé à aucun serveur.",
     "s5Title": "Achats",
     "s5Body": "LeyMX Pro est un achat unique entièrement géré par Apple via l’App Store. Apple traite le paiement ; nous ne recevons jamais votre nom, vos coordonnées bancaires ni aucune information qui vous identifie. Nous savons seulement, de façon agrégée par Apple, combien d’achats ont été réalisés — jamais par qui.",
     "s6Title": "Mineurs",
@@ -199,5 +203,12 @@
     "s9Title": "Contact",
     "s9Body": "Des questions sur ces conditions ? Écrivez-nous, nous serons heureux de vous aider.",
     "backHome": "Retour à l’accueil"
+  },
+  "freeLaws": {
+    "eyebrow": "Gratuit sur le web",
+    "title": "Lisez quatre lois complètes dès maintenant.",
+    "body": "Texte en vigueur, recherche et une page par article. Sans compte, sans rien installer. En espagnol, tel que publié.",
+    "cta": "Ouvrir les lois",
+    "count": "articles"
   }
 }

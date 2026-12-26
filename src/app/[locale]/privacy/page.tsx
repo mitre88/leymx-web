@@ -56,6 +56,7 @@ function PrivacyBody() {
       <LegalSection title={t("s2Title")}>{t("s2Body")}</LegalSection>
       <LegalSection title={t("s3Title")}>{t("s3Body")}</LegalSection>
       <LegalSection title={t("s4Title")}>{t("s4Body")}</LegalSection>
+      <LegalSection title={t("webTitle")}>{t("webBody")}</LegalSection>
       <LegalSection title={t("s5Title")}>{t("s5Body")}</LegalSection>
       <LegalSection title={t("s6Title")}>{t("s6Body")}</LegalSection>
       <LegalSection title={t("s7Title")}>{t("s7Body")}</LegalSection>

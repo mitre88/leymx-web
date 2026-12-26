@@ -12,7 +12,9 @@ export function Header() {
   const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
 
-  const links = [
+  // The law pages exist in Spanish only, so that link always opens the Spanish site.
+  const links: { href: string; label: string; locale?: "es" }[] = [
+    { href: "/leyes", label: t("laws"), locale: "es" },
     { href: "/#features", label: t("features") },
     { href: "/privacy", label: t("privacy") },
     { href: "/support", label: t("support") },
@@ -37,6 +39,7 @@ export function Header() {
             <Link
               key={l.href}
               href={l.href}
+              locale={l.locale}
               className="rounded-full px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
             >
               {l.label}
@@ -57,7 +60,7 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="btn-ghost grid size-10 place-items-center md:hidden"
+            className="btn-ghost size-10 md:!hidden"
             aria-label={open ? t("closeMenu") : t("openMenu")}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -74,6 +77,7 @@ export function Header() {
               <Link
                 key={l.href}
                 href={l.href}
+              locale={l.locale}
                 onClick={() => setOpen(false)}
                 className="rounded-xl px-3 py-3 text-base font-medium text-foreground hover:bg-[var(--surface-2)]"
               >

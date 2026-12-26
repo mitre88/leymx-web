@@ -1,33 +1,30 @@
-import { Apple } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import Image from "next/image";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { storeLink } from "@/lib/appStore";
+import { StoreLink } from "./StoreLink";
 
-/**
- * App Store badge — placeholder while the app is in review.
- * Rendered as a non-interactive pill (the app is not yet live), styled to
- * read like the official badge without misrepresenting availability.
- */
-export async function AppStoreBadge({
-  label,
-}: {
-  label?: string;
-}) {
+const width: Record<Locale, number> = { en: 119.66407, es: 119.66407, fr: 126.50751 };
+
+/** Apple's own badge, in the language of the page, linked to the listing. */
+export async function AppStoreBadge({ place, height = 52 }: { place: string; height?: number }) {
+  const locale = (await getLocale()) as Locale;
   const t = await getTranslations("badge");
-  const cta = label ?? t("placeholder");
 
   return (
-    <span
-      className="inline-flex select-none items-center gap-3 rounded-2xl border border-[var(--hairline)] bg-[#0c1118] px-5 py-3 text-left text-white shadow-[0_18px_40px_-22px_rgba(0,0,0,.8)]"
-      aria-label={cta}
+    <StoreLink
+      href={storeLink(locale)}
+      place={place}
+      label={t("alt")}
+      className="inline-block rounded-[10px] transition-transform duration-200 ease-out hover:-translate-y-0.5"
     >
-      <Apple className="size-7 shrink-0" fill="currentColor" strokeWidth={0} />
-      <span className="leading-tight">
-        <span className="block text-[10px] uppercase tracking-[0.14em] text-white/60">
-          {cta}
-        </span>
-        <span className="font-display block text-lg leading-none">
-          App&nbsp;Store
-        </span>
-      </span>
-    </span>
+      <Image
+        src={`/app/badge-${locale}.svg`}
+        alt={t("alt")}
+        width={Math.round((width[locale] / 40) * height)}
+        height={height}
+        unoptimized
+      />
+    </StoreLink>
   );
 }

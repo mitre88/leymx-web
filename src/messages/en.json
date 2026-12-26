@@ -12,7 +12,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "toggleTheme": "Toggle light and dark",
-    "language": "Language"
+    "language": "Language",
+    "laws": "Laws"
   },
   "hero": {
     "eyebrow": "Mexican federal law · offline",
@@ -120,15 +121,16 @@
     "email": "Email us",
     "source": "Legal texts: Cámara de Diputados",
     "rights": "All rights reserved.",
-    "madeBy": "Built by Alejandro Hernández Mitre."
+    "madeBy": "Built by Alejandro Hernández Mitre.",
+    "laws": "Laws"
   },
   "badge": {
-    "placeholder": "Coming to the App Store"
+    "alt": "Download on the App Store"
   },
   "privacyPage": {
     "eyebrow": "Legal",
     "title": "Privacy Policy",
-    "updated": "Last updated: June 29, 2026",
+    "updated": "Last updated: December 25, 2026",
     "intro": "We built LeyMX so you could carry the law with you without giving anything up in return. This policy explains, plainly, what happens to your information when you use the app. The short version: nothing leaves your iPhone.",
     "s1Title": "What we collect",
     "s1Body": "Nothing. LeyMX does not collect, store on our side, or transmit any personal data. There is no account to create, no sign-in, no profile, and no email or phone number required to use the app.",
@@ -138,6 +140,8 @@
     "s3Body": "The assistant is powered by Apple Intelligence (Apple’s Foundation Models) and runs directly on your iPhone. The questions you ask it are processed on the device and are never sent to us or to any third party. We never see your queries.",
     "s4Title": "Analytics and tracking",
     "s4Body": "There are none. LeyMX contains no analytics SDKs, no advertising, no third-party trackers, and no tracking identifiers. We do not measure your usage and we do not build a profile of you.",
+    "webTitle": "This website",
+    "webBody": "This site counts, in aggregate, visits to its pages and clicks through to the App Store. It does so without cookies and without data that identifies you (Vercel Web Analytics). What you type into the law search is processed in your browser and is not sent to any server.",
     "s5Title": "Purchases",
     "s5Body": "LeyMX Pro is a single one-time purchase handled entirely by Apple through the App Store. Apple processes the payment; we never receive your name, card details, or any information that identifies you. We only learn, in aggregate from Apple, how many purchases were made — never who made them.",
     "s6Title": "Children",
@@ -199,5 +203,12 @@
     "s9Title": "Contact",
     "s9Body": "Questions about these terms? Reach out and we’ll be glad to help.",
     "backHome": "Back to home"
+  },
+  "freeLaws": {
+    "eyebrow": "Free on the web",
+    "title": "Read four complete laws right now.",
+    "body": "Current text, search, and a page for every article. No account, nothing to install. In Spanish, as published.",
+    "cta": "Open the laws",
+    "count": "articles"
   }
 }

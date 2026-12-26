@@ -1,0 +1,45 @@
+{
+  "fetched": "2026-12-25",
+  "laws": [
+    {
+      "code": "CPEUM",
+      "slug": "constitucion",
+      "short": "Constitución",
+      "name": "Constitución Política de los Estados Unidos Mexicanos",
+      "area": "constitucional",
+      "articles": 136,
+      "reform": "2026-10-07",
+      "source": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"
+    },
+    {
+      "code": "CCF",
+      "slug": "codigo-civil-federal",
+      "short": "Código Civil Federal",
+      "name": "Código Civil Federal",
+      "area": "civil",
+      "articles": 3103,
+      "reform": "2025-11-14",
+      "source": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+    },
+    {
+      "code": "CPF",
+      "slug": "codigo-penal-federal",
+      "short": "Código Penal Federal",
+      "name": "Código Penal Federal",
+      "area": "penal",
+      "articles": 563,
+      "reform": "2026-11-13",
+      "source": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf"
+    },
+    {
+      "code": "LFT",
+      "slug": "ley-federal-del-trabajo",
+      "short": "Ley Federal del Trabajo",
+      "name": "Ley Federal del Trabajo",
+      "area": "laboral",
+      "articles": 1266,
+      "reform": "2026-05-14",
+      "source": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf"
+    }
+  ]
+}
