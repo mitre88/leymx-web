@@ -8,9 +8,10 @@ Source: Cámara de Diputados, "Leyes Federales Vigentes" (diputados.gob.mx/Leyes
 The Word file keeps one paragraph per line, which the PDF does not, so nothing has to be re-joined.
 The text of every article is copied as published. This script only cuts it into articles and tells
 amendment notes apart from the text. Left out on purpose: the decree before the first article, the
-transitory articles and reform decrees after the last one, and the notes about headings ("Capítulo
-adicionado DOF…"), which are listed in scripts/_work/<CODE>.left.txt. Any other line that would not reach
-a page stops the build.
+transitory articles and reform decrees after the last one, the notes about headings ("Capítulo adicionado
+DOF…") and the headings with no article under them; these last two are listed in scripts/_work/<CODE>.left.txt.
+A ledger counts every character from the first article on: if they do not all land in a label, an article, a
+heading or that list, the build stops.
 
 Needs macOS `textutil` (reads the .doc). Checks at the end stop the build when the cut looks wrong.
 """
@@ -52,9 +53,9 @@ ARTICLE = re.compile(
     r"\s*(?P<sep>[.\-–]+)?\s*(?P<rest>.*)$"
 )
 END = re.compile(r"^(?:ART[IÍ]CULOS?\s+)?TRANSITORIOS?\s*:?$", re.I)
-HEADING = re.compile(r"^(LIBRO|T[IÍ]TULO|CAP[IÍ]TULO|SECCI[OÓ]N|SUBSECCI[OÓ]N)\b", re.I)
+HEADING = re.compile(r"^(LIBRO|(?:PRIMERA|SEGUNDA|TERCERA|CUARTA|QUINTA)\s+PARTE|PARTE\s+(?:PRIMERA|SEGUNDA|TERCERA|CUARTA|QUINTA)|T[IÍ]TULO|CAP[IÍ]TULO|SECCI[OÓ]N|SUBSECCI[OÓ]N)\b", re.I)
 NAMES = {unaccent(law[3]).upper() for law in LAWS}
-LEVEL = {"LIBRO": 0, "TITULO": 1, "CAPITULO": 2, "SECCION": 3, "SUBSECCION": 4}
+LEVEL = {"LIBRO": 0, "PARTE": 1, "TITULO": 2, "CAPITULO": 3, "SECCION": 4, "SUBSECCION": 5}   # "TERCERA PARTE" and "PARTE SEGUNDA" → PARTE
 NOTE = re.compile(
     r"^\(?(?:Art[íi]culo|P[áa]rrafo|Fracci[óo]n|Inciso|Subinciso|Apartado|Numeral|Base|Reforma|Fe de erratas|"
     r"Denominaci[óo]n|Disposici[óo]n|Ep[íi]grafe|Cap[íi]tulo|Secci[óo]n|T[íi]tulo|Libro|Nota|Aclaraci[óo]n|Encabezado|Derogad[oa]|Suspensi[óo]n)\b"
@@ -120,6 +121,10 @@ def parse(code: str, raw: str, warn: list[str]):
     ended = False                   # the heading of the transitory articles was reached
     left: list[tuple[str, str]] = []   # lines after the first article that are on no page, with the reason
     seen: set[str] = set()
+    # The ledger: every character read from the first article on must end in a label, a block, a heading or `left`.
+    size = lambda text: sum(1 for c in text if not c.isspace() and c != "\x07")
+    read = labels = 0
+    headings: list[dict] = []          # every heading opened from the first article on
 
     def is_article(s: str):
         a = ARTICLE.match(s)
@@ -148,6 +153,8 @@ def parse(code: str, raw: str, warn: list[str]):
             break
 
         a = is_article(s)
+        if articles or a:
+            read += size(s)
         if a:
             num = int(a["num"])
             if num < last or num - last > 60:
@@ -163,16 +170,18 @@ def parse(code: str, raw: str, warn: list[str]):
             slug = "-".join(x for x in [str(num), {"Ñ": "enie"}.get(letter, letter.lower()), unaccent(latin).lower(), sub] if x)
             if slug in seen:
                 warn.append(f"{code}: second «{label}» read as text")
-                if current:
-                    current["blocks"].append({"t": "p", "x": s})
+                current["blocks"].append({"t": "p", "x": s})
                 continue
             seen.add(slug)
+            for open_heading in stack:
+                open_heading["used"] = True
             current = {
                 "slug": slug, "n": num, "label": label,
                 "path": [h["name"] + (" · " + " ".join(h["title"]) if h["title"] else "") for h in stack],
                 "blocks": [],
             }
             rest = a["rest"].strip()
+            labels += size(s) - size(rest)
             if rest:
                 current["blocks"].append({"t": "n" if NOTE.match(rest) else "p", "x": rest})
             articles.append(current)
@@ -181,16 +190,21 @@ def parse(code: str, raw: str, warn: list[str]):
 
         h = HEADING.match(s)
         if h and len(s) < 140 and not NOTE.match(s):
-            level = LEVEL[unaccent(h.group(1)).upper()]
+            words = unaccent(h.group(1)).upper().split()
+            level = LEVEL["PARTE" if "PARTE" in words else words[0]]
             del stack[next((k for k, x in enumerate(stack) if x["level"] >= level), len(stack)):]
-            stack.append({"level": level, "name": s, "title": []})
+            stack.append({"level": level, "name": s, "title": [], "used": False, "early": not articles})
+            headings.append(stack[-1])
             heading_open = True
             continue
         if heading_open:
             if NOTE.match(s) or DATES.match(s):
-                left.append(("note about a heading", s))     # "Capítulo adicionado DOF…": says nothing about an article
+                if articles:
+                    left.append(("note about a heading", s))  # "Capítulo adicionado DOF…": says nothing about an article
             elif len(s) < 600:                               # some chapter names run past 200 characters
                 stack[-1]["title"].append(s)
+                if articles and stack[-1]["early"]:
+                    stack[-1]["late"] = stack[-1].get("late", 0) + size(s)
             else:
                 left.append(("TEXT AFTER A HEADING", s))
             continue
@@ -201,6 +215,11 @@ def parse(code: str, raw: str, warn: list[str]):
             else:
                 notes.append({"t": "n", "x": s})
             continue
+        # What an editor's note quotes from another law ("Nota: … Artículo 54.- …") is part of the note, not of the article.
+        if current is not None and is_article(s) and current["blocks"] and current["blocks"][-1]["t"] == "n" \
+                and current["blocks"][-1]["x"].startswith("Nota:"):
+            current["blocks"].append({"t": "n", "x": s})
+            continue
         # A short line without a full stop, right before a heading or an article, is a heading with no keyword.
         nxt = next_text(i)
         if (len(s) < 110 and s[:1].isupper() and not re.search(r"[.:;,]$|DOF|\d{2}-\d{2}-\d{4}", s) and not MARKER.match(s)
@@ -208,7 +227,8 @@ def parse(code: str, raw: str, warn: list[str]):
             if current is None and unaccent(s).upper() in NAMES:
                 continue            # the name of the law, printed above its first article
             del stack[next((k for k, x in enumerate(stack) if x["level"] >= 9), len(stack)):]
-            stack.append({"level": 9, "name": s, "title": []})
+            stack.append({"level": 9, "name": s, "title": [], "used": False, "early": not articles})
+            headings.append(stack[-1])
             continue
         if current is None:
             continue                # the decree that precedes the first article
@@ -219,6 +239,25 @@ def parse(code: str, raw: str, warn: list[str]):
 
     if not ended:
         sys.exit(f"CHECK FAILED {code}: the transitory articles were never reached")
+    # A heading with no article under it (a repealed chapter, as a rule) is on no page: it goes to the list.
+    shown = 0
+    for h in headings:
+        whole = h["name"] + " " + " ".join(h["title"])
+        if not h["used"]:
+            if not h["early"]:
+                left.append(("heading with no article under it", whole))
+            elif h.get("late"):
+                sys.exit(f"CHECK FAILED {code}: the ledger cannot place the title of «{h['name']}»")
+        elif not h["early"]:
+            shown += size(whole)
+        else:
+            shown += h.get("late", 0)
+    blocks = sum(size(b["x"] if b["t"] != "r" else "".join(b["x"])) for a in articles for b in a["blocks"])
+    out = sum(size(text) for _, text in left)
+    if read != labels + blocks + shown + out:
+        sys.exit(f"CHECK FAILED {code}: {read:,} characters read from the first article on, but {labels:,} in labels + "
+                 f"{blocks:,} in articles + {shown:,} in headings + {out:,} left out = {labels + blocks + shown + out:,}")
+    print(f"  ledger {code}: {read:,} characters read = {labels:,} labels + {blocks:,} in articles + {shown:,} headings + {out:,} left out")
     lost = [text for why, text in left if why.isupper()]
     if lost:
         sys.exit(f"CHECK FAILED {code}: text of the law would be left out: «{lost[0][:90]}» ({len(lost)} lines)")
@@ -272,7 +311,7 @@ def main() -> int:
         index.append({"code": code, "slug": slug, "short": short, "name": full, "area": area,
                       "articles": len(articles), "reform": reform, "source": f"{BASE}/pdf/{code}.pdf"})
         print(f"{code}: {len(articles)} articles, {chars:,} characters, last amendment {reform or '?'}, "
-              f"{left} notes about headings left out (scripts/_work/{code}.left.txt)")
+              f"{left} lines left out, listed in scripts/_work/{code}.left.txt")
     (OUT / "index.json").write_text(json.dumps({"fetched": date.today().isoformat(), "laws": index}, ensure_ascii=False, indent=2) + "\n")
     for w in warn:
         print("  note:", w)

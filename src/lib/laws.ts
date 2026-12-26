@@ -77,7 +77,7 @@ export function kindLabel(kind: string): string {
 export function heading(raw: string): { kind: string; name: string } {
   const [first, ...rest] = raw.split(" · ");
   const name = rest.join(" · ");
-  const keyword = /^(libro|t[ií]tulo|cap[ií]tulo|secci[oó]n|subsecci[oó]n)\b/i.test(first);
+  const keyword = /^(libro|(primera|segunda|tercera|cuarta|quinta) parte|parte (primera|segunda|tercera|cuarta|quinta)|t[ií]tulo|cap[ií]tulo|secci[oó]n|subsecci[oó]n)\b/i.test(first);
   const lower = (s: string) => (s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s);
   if (!keyword) return { kind: "", name: lower(raw) };
   return { kind: kindLabel(first), name: lower(name).replace(/\.$/, "") };
