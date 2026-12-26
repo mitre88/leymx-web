@@ -28,6 +28,9 @@ export function Footer() {
 
           <nav className="flex flex-col gap-3 text-sm">
             <span className="t-eyebrow text-faint">{t("product")}</span>
+            <Link href="/leyes" locale="es" className="text-muted transition-colors hover:text-foreground">
+              {t("laws")}
+            </Link>
             <Link href="/#features" className="text-muted transition-colors hover:text-foreground">
               {t("features")}
             </Link>

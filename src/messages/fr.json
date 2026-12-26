@@ -12,7 +12,8 @@
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "toggleTheme": "Basculer clair et sombre",
-    "language": "Langue"
+    "language": "Langue",
+    "laws": "Lois"
   },
   "hero": {
     "eyebrow": "Droit fédéral mexicain · hors ligne",
@@ -120,10 +121,11 @@
     "email": "Écrivez-nous",
     "source": "Textes juridiques : Cámara de Diputados",
     "rights": "Tous droits réservés.",
-    "madeBy": "Conçu par Alejandro Hernández Mitre."
+    "madeBy": "Conçu par Alejandro Hernández Mitre.",
+    "laws": "Lois"
   },
   "badge": {
-    "placeholder": "Bientôt sur l’App Store"
+    "alt": "Télécharger dans l’App Store"
   },
   "privacyPage": {
     "eyebrow": "Mentions légales",
@@ -199,5 +201,12 @@
     "s9Title": "Contact",
     "s9Body": "Des questions sur ces conditions ? Écrivez-nous, nous serons heureux de vous aider.",
     "backHome": "Retour à l’accueil"
+  },
+  "freeLaws": {
+    "eyebrow": "Gratuit sur le web",
+    "title": "Lisez quatre lois complètes dès maintenant.",
+    "body": "Texte en vigueur, recherche et une page par article. Sans compte, sans rien installer. En espagnol, tel que publié.",
+    "cta": "Ouvrir les lois",
+    "count": "articles"
   }
 }

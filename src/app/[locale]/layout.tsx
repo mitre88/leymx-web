@@ -7,6 +7,8 @@ import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Analytics } from "@vercel/analytics/next";
+import { appId } from "@/lib/appStore";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://leymx.vercel.app";
@@ -52,6 +54,8 @@ export async function generateMetadata({
       description: t("description"),
       // twitter:image is auto-injected by opengraph-image.tsx as well.
     },
+    // Safari on iPhone shows its own banner for the app.
+    itunes: { appId },
     icons: {
       // SVG favicon from public/. apple-icon is auto-wired by app/apple-icon.tsx.
       icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
@@ -86,6 +90,7 @@ export default async function LocaleLayout({
             <Footer />
           </NextIntlClientProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

@@ -18,6 +18,7 @@ import { Reveal } from "@/components/Reveal";
 import { DeviceFrame } from "@/components/DeviceFrame";
 import { AppStoreBadge } from "@/components/AppStoreBadge";
 import { MateriaIcon, MATERIA_ORDER } from "@/components/MateriaIcon";
+import { laws } from "@/lib/laws";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -35,6 +36,7 @@ export default async function Home({
     <>
       <Hero />
       <TrustBar />
+      <FreeLaws />
       <Features />
       <Assistant />
       <Areas />
@@ -347,6 +349,48 @@ function PrivacyBanner() {
   );
 }
 
+/* ---------------------- Free laws on the web -------------------- */
+function FreeLaws() {
+  const t = useTranslations("freeLaws");
+
+  return (
+    <section className="mx-auto max-w-6xl px-5 pt-20 sm:px-8 lg:pt-28">
+      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <Reveal>
+          <p className="law-kind">{t("eyebrow")}</p>
+          <h2 className="t-h2 mt-4 text-balance">{t("title")}</h2>
+          <p className="mt-5 max-w-md text-[16px] leading-relaxed text-muted">{t("body")}</p>
+          <Link href="/leyes" locale="es" className="btn-brass mt-8 px-6 py-3.5 text-base">
+            {t("cta")}
+            <ArrowRight className="size-4" />
+          </Link>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <ul className="border-t border-[var(--hairline)]">
+            {laws.map((law) => (
+              <li key={law.slug} className="border-b border-[var(--hairline)]">
+                <Link
+                  href={`/leyes/${law.slug}`}
+                  locale="es"
+                  lang="es"
+                  className="group flex items-baseline justify-between gap-6 py-4"
+                >
+                  <span className="font-display text-[1.3rem] leading-snug transition-colors group-hover:text-[var(--accent)]">
+                    {law.short}
+                  </span>
+                  <span className="shrink-0 text-sm tabular-nums text-muted">
+                    {law.articles.toLocaleString("en-US")} {t("count")}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* --------------------------- Final CTA -------------------------- */
 function FinalCta() {
   const t = useTranslations("finalCta");
@@ -372,7 +416,7 @@ function FinalCta() {
           </h2>
           <p className="t-lead mx-auto mt-5 max-w-xl text-[#c2ccd8]">{t("subtitle")}</p>
           <div className="mt-9 flex justify-center">
-            <AppStoreBadge />
+            <AppStoreBadge place="portada-final" />
           </div>
           <p className="mx-auto mt-6 max-w-md text-xs leading-relaxed text-[#8a97a6]">
             {t("note")}

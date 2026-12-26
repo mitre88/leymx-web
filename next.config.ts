@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: dirname(fileURLToPath(import.meta.url)),
   },
+  // The law pages exist in Spanish only.
+  async redirects() {
+    return [
+      { source: "/leyes/:path*", destination: "/es/leyes/:path*", permanent: false },
+      { source: "/:locale(en|fr)/leyes/:path*", destination: "/es/leyes/:path*", permanent: false },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

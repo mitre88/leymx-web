@@ -12,7 +12,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "toggleTheme": "Toggle light and dark",
-    "language": "Language"
+    "language": "Language",
+    "laws": "Laws"
   },
   "hero": {
     "eyebrow": "Mexican federal law · offline",
@@ -120,10 +121,11 @@
     "email": "Email us",
     "source": "Legal texts: Cámara de Diputados",
     "rights": "All rights reserved.",
-    "madeBy": "Built by Alejandro Hernández Mitre."
+    "madeBy": "Built by Alejandro Hernández Mitre.",
+    "laws": "Laws"
   },
   "badge": {
-    "placeholder": "Coming to the App Store"
+    "alt": "Download on the App Store"
   },
   "privacyPage": {
     "eyebrow": "Legal",
@@ -199,5 +201,12 @@
     "s9Title": "Contact",
     "s9Body": "Questions about these terms? Reach out and we’ll be glad to help.",
     "backHome": "Back to home"
+  },
+  "freeLaws": {
+    "eyebrow": "Free on the web",
+    "title": "Read four complete laws right now.",
+    "body": "Current text, search, and a page for every article. No account, nothing to install. In Spanish, as published.",
+    "cta": "Open the laws",
+    "count": "articles"
   }
 }

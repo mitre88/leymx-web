@@ -12,7 +12,8 @@
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "toggleTheme": "Cambiar claro y oscuro",
-    "language": "Idioma"
+    "language": "Idioma",
+    "laws": "Leyes"
   },
   "hero": {
     "eyebrow": "Legislación federal mexicana · sin conexión",
@@ -120,10 +121,11 @@
     "email": "Escríbenos",
     "source": "Textos legales: Cámara de Diputados",
     "rights": "Todos los derechos reservados.",
-    "madeBy": "Hecho por Alejandro Hernández Mitre."
+    "madeBy": "Hecho por Alejandro Hernández Mitre.",
+    "laws": "Leyes"
   },
   "badge": {
-    "placeholder": "Próximamente en el App Store"
+    "alt": "Descárgalo en el App Store"
   },
   "privacyPage": {
     "eyebrow": "Legal",
@@ -199,5 +201,12 @@
     "s9Title": "Contacto",
     "s9Body": "¿Dudas sobre estos términos? Escríbenos y con gusto te ayudamos.",
     "backHome": "Volver al inicio"
+  },
+  "freeLaws": {
+    "eyebrow": "Gratis en la web",
+    "title": "Lee cuatro leyes completas ahora mismo.",
+    "body": "Texto vigente, buscador y una página por artículo. Sin cuenta y sin instalar nada.",
+    "cta": "Abrir las leyes",
+    "count": "artículos"
   }
 }

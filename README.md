@@ -8,6 +8,25 @@ all working fully offline.
 This repository contains the public website: the landing page plus the Privacy Policy,
 Support, and Terms of Use pages, in English, Spanish, and French, with light and dark themes.
 
+## Free laws on the web
+
+`/es/leyes` gives away four complete laws (the ones the app marks as free): the Constitution, the Federal Civil
+Code, the Federal Penal Code and the Federal Labour Law. One page per article, an index per law, and a search
+that runs in the browser. Every page offers the app (official badge and QR code). The pages are Spanish only;
+`/leyes` and `/fr/leyes` redirect there.
+
+```bash
+npm run laws     # re-read the official Word files and rebuild src/data/laws, public/indice and the QR codes
+npm run check    # types + checks of the law data and the store link
+```
+
+- `scripts/ingest.py` reads the Word files of the Cámara de Diputados (`LeyesBiblio/doc/<CODE>.doc`, macOS
+  `textutil`), cuts them into articles and stops the build when the cut looks wrong. The text is copied as
+  published. Run it after a reform; the date of the last one is shown on every page.
+- `src/lib/appStore.ts` holds the App Store link. Its `providerToken` (App Store Connect → Analytics →
+  Campaigns) turns the link into a campaign link; run `python3 scripts/qr.py` after changing it.
+- Clicks on the badge are recorded as the `store_click` event of Vercel Web Analytics, with the place.
+
 ## Stack
 
 - **Next.js 16** (App Router, TypeScript)
