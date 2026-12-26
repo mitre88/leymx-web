@@ -130,7 +130,7 @@
   "privacyPage": {
     "eyebrow": "Legal",
     "title": "Aviso de privacidad",
-    "updated": "Última actualización: 29 de junio de 2026",
+    "updated": "Última actualización: 25 de diciembre de 2026",
     "intro": "Construimos LeyMX para que pudieras llevar la ley contigo sin ceder nada a cambio. Este aviso explica, con claridad, qué ocurre con tu información cuando usas la app. La versión corta: nada sale de tu iPhone.",
     "s1Title": "Qué recopilamos",
     "s1Body": "Nada. LeyMX no recopila, no almacena de nuestro lado ni transmite ningún dato personal. No hay cuenta que crear, ni inicio de sesión, ni perfil, ni se requiere correo o teléfono para usar la app.",
@@ -140,6 +140,8 @@
     "s3Body": "El asistente funciona con Apple Intelligence (los Foundation Models de Apple) y se ejecuta directamente en tu iPhone. Las preguntas que le haces se procesan en el dispositivo y nunca se envían a nosotros ni a ningún tercero. Jamás vemos tus consultas.",
     "s4Title": "Analítica y rastreo",
     "s4Body": "No existen. LeyMX no contiene SDK de analítica, ni publicidad, ni rastreadores de terceros, ni identificadores de seguimiento. No medimos tu uso ni construimos un perfil tuyo.",
+    "webTitle": "Este sitio web",
+    "webBody": "Este sitio cuenta, de forma agregada, las visitas a sus páginas y los clics hacia el App Store. Lo hace sin cookies y sin datos que te identifiquen (Vercel Web Analytics). Lo que escribes en el buscador de leyes se procesa en tu navegador y no se envía a ningún servidor.",
     "s5Title": "Compras",
     "s5Body": "LeyMX Pro es una compra única gestionada por completo por Apple a través del App Store. Apple procesa el pago; nosotros nunca recibimos tu nombre, datos de tu tarjeta ni información que te identifique. Solo sabemos, de forma agregada por parte de Apple, cuántas compras se realizaron — nunca quién las hizo.",
     "s6Title": "Menores",
